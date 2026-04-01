@@ -3,12 +3,56 @@
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="layout.css" />
+    <link rel="stylesheet" href="layout.css">
   </head>
   <body>
+    <!-- <div class="navbar">
+      <div class="nav-title">Dashboard</div>
+
+      <div class="nav-actions">
+        <span class="nav-icon">🔔</span>
+
+        <span class="nav-icon">⚙️</span>
+
+        <span class="nav-icon">👤</span>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="logo">TalentFlow</div>
+
+      <ul class="nav-links">
+        <li class="active">
+          <a href="../pages/dashboard.html">Dashboard</a>
+        </li>
+
+        <li>
+          <a href="../pages/courses.html">Courses</a>
+        </li>
+
+        <li>
+          <a href="../pages/assignments.html">Assignments</a>
+        </li>
+
+        <li>
+          <a href="../pages/submissions.html">Submissions</a>
+        </li>
+
+        <li>
+          <a href="../pages/profile.html">Profile</a>
+        </li>
+      </ul>
+
+      <div class="user-profile">
+        <div class="avatar">👤</div>
+
+        <div class="user-info">
+          <p class="user-name">Mark Johnson</p>
+          <p class="user-email">mark@email.com</p> -->
+
     <!-- Navbar -->
     <nav class="navbar" role="navigation" aria-label="Main Navigation">
-      <button class="sidebar-togagle" aria-label="Toggle sidebar" tabindex="0">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar" tabindex="0">
         <span class="sidebar-toggle-icon">&#9776;</span>
       </button>
       <div class="nav-title">Dashboard</div>
@@ -19,17 +63,8 @@
         <button class="nav-icon" aria-label="Messages" tabindex="0">
           <span class="material-icons" aria-hidden="true">💬</span>
         </button>
-        <div
-          class="nav-avatar"
-          tabindex="0"
-          aria-haspopup="true"
-          aria-expanded="false"
-        >
-          <img
-            src="https://randomuser.me/api/portraits/men/32.jpg"
-            alt="User Avatar"
-            class="avatar-img"
-          />
+        <div class="nav-avatar" tabindex="0" aria-haspopup="true" aria-expanded="false">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="avatar-img" />
           <ul class="avatar-dropdown" aria-label="User menu">
             <li><a href="#profile">Profile</a></li>
             <li><a href="#settings">Settings</a></li>
@@ -75,11 +110,7 @@
         </li>
       </ul>
       <div class="user-profile">
-        <img
-          src="https://randomuser.me/api/portraits/men/32.jpg"
-          alt="User Avatar"
-          class="avatar-img"
-        />
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="avatar-img" />
         <div class="user-info">
           <p class="user-name">Mark Johnson</p>
           <p class="user-email">mark@email.com</p>
@@ -87,46 +118,30 @@
       </div>
     </aside>
 
+    <!-- Main Content Placeholder -->
+    <main class="main-content" tabindex="-1">
+      <!-- Your main content goes here -->
+    </main>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Bottom Navigation">
-      <a
-        href="../pages/dashboard.html"
-        class="bottom-nav-link"
-        aria-label="Dashboard"
-      >
+      <a href="../pages/dashboard.html" class="bottom-nav-link" aria-label="Dashboard">
         <span class="bottom-nav-icon" aria-hidden="true">🏠</span>
         <span class="bottom-nav-text">Dashboard</span>
       </a>
-      <a
-        href="../pages/courses.html"
-        class="bottom-nav-link"
-        aria-label="Courses"
-      >
+      <a href="../pages/courses.html" class="bottom-nav-link" aria-label="Courses">
         <span class="bottom-nav-icon" aria-hidden="true">📚</span>
         <span class="bottom-nav-text">Courses</span>
       </a>
-      <a
-        href="../pages/assignments.html"
-        class="bottom-nav-link"
-        aria-label="Assignments"
-      >
+      <a href="../pages/assignments.html" class="bottom-nav-link" aria-label="Assignments">
         <span class="bottom-nav-icon" aria-hidden="true">📝</span>
         <span class="bottom-nav-text">Assignments</span>
       </a>
-      <a
-        href="../pages/submissions.html"
-        class="bottom-nav-link"
-        aria-label="Submissions"
-      >
+      <a href="../pages/submissions.html" class="bottom-nav-link" aria-label="Submissions">
         <span class="bottom-nav-icon" aria-hidden="true">📤</span>
         <span class="bottom-nav-text">Submissions</span>
       </a>
-      <a
-        href="../pages/profile.html"
-        class="bottom-nav-link"
-        aria-label="Profile"
-      >
+      <a href="../pages/profile.html" class="bottom-nav-link" aria-label="Profile">
         <span class="bottom-nav-icon" aria-hidden="true">👤</span>
         <span class="bottom-nav-text">Profile</span>
       </a>
@@ -134,75 +149,65 @@
 
     <script>
       // Sidebar toggle for mobile
-      const sidebar = document.querySelector(".sidebar");
-      const sidebarToggle = document.querySelector(".sidebar-toggle");
-      const bottomNav = document.querySelector(".bottom-nav");
+      const sidebar = document.querySelector('.sidebar');
+      const sidebarToggle = document.querySelector('.sidebar-toggle');
+      const bottomNav = document.querySelector('.bottom-nav');
       function updateNavVisibility() {
         if (window.innerWidth <= 900) {
-          if (sidebar.classList.contains("collapsed")) {
-
-            bottomNav.style.display = "none";
+          if (sidebar.classList.contains('collapsed')) {
+            // Sidebar visible (collapsed class shown), hide bottom nav
+            bottomNav.style.display = 'none';
           } else {
-            
-            bottomNav.style.display = "flex";
+            // Sidebar hidden, show bottom nav
+            bottomNav.style.display = 'flex';
           }
         } else {
-          
-          sidebar.classList.remove("collapsed");
-          bottomNav.style.display = "none";
+          // On desktop, always show sidebar, hide bottom nav
+          sidebar.classList.remove('collapsed');
+          bottomNav.style.display = 'none';
         }
       }
-      sidebarToggle.addEventListener("click", () => {
+      sidebarToggle.addEventListener('click', () => {
         if (window.innerWidth <= 900) {
-          sidebar.classList.toggle("collapsed");
+          sidebar.classList.toggle('collapsed');
           updateNavVisibility();
         }
       });
-      window.addEventListener("resize", updateNavVisibility);
-      
+      window.addEventListener('resize', updateNavVisibility);
+      // On load, set correct nav visibility
       updateNavVisibility();
 
       // Avatar dropdown
-      const navAvatar = document.querySelector(".nav-avatar");
-      const avatarDropdown = document.querySelector(".avatar-dropdown");
-      navAvatar.addEventListener("click", (e) => {
-        navAvatar.classList.toggle("open");
-        navAvatar.setAttribute(
-          "aria-expanded",
-          navAvatar.classList.contains("open")
-        );
+      const navAvatar = document.querySelector('.nav-avatar');
+      const avatarDropdown = document.querySelector('.avatar-dropdown');
+      navAvatar.addEventListener('click', (e) => {
+        navAvatar.classList.toggle('open');
+        navAvatar.setAttribute('aria-expanded', navAvatar.classList.contains('open'));
       });
-     
-      document.addEventListener("click", (e) => {
+      // Close dropdown on outside click
+      document.addEventListener('click', (e) => {
         if (!navAvatar.contains(e.target)) {
-          navAvatar.classList.remove("open");
-          navAvatar.setAttribute("aria-expanded", "false");
+          navAvatar.classList.remove('open');
+          navAvatar.setAttribute('aria-expanded', 'false');
         }
       });
-      
-      navAvatar.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          navAvatar.classList.toggle("open");
-          navAvatar.setAttribute(
-            "aria-expanded",
-            navAvatar.classList.contains("open")
-          );
+      // Keyboard accessibility for avatar
+      navAvatar.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          navAvatar.classList.toggle('open');
+          navAvatar.setAttribute('aria-expanded', navAvatar.classList.contains('open'));
         }
       });
 
       // Bottom nav active state
-      const bottomNavLinks = document.querySelectorAll(".bottom-nav-link");
-      bottomNavLinks.forEach((link) => {
-        if (
-          window.location.pathname.endsWith(
-            link.getAttribute("href").split("/").pop()
-          )
-        ) {
-          link.classList.add("active");
+      const bottomNavLinks = document.querySelectorAll('.bottom-nav-link');
+      bottomNavLinks.forEach(link => {
+        if (window.location.pathname.endsWith(link.getAttribute('href').split('/').pop())) {
+          link.classList.add('active');
         }
-        link.addEventListener("click", function () {
-          bottomNavLinks.forEach((l) => l.classList.remove("active"));
-          this.classList.add("active");
+        link.addEventListener('click', function() {
+          bottomNavLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
         });
       });
     </script>

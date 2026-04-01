@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="layout.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Main Navigation">
+      <button class="sidebar-togagle" aria-label="Toggle sidebar" tabindex="0">
+        <span class="sidebar-toggle-icon">&#9776;</span>
+      </button>
+      <div class="nav-title">Dashboard</div>
+      <div class="nav-actions">
+        <button class="nav-icon" aria-label="Notifications" tabindex="0">
+          <span class="material-icons" aria-hidden="true">🔔</span>
+        </button>
+        <button class="nav-icon" aria-label="Messages" tabindex="0">
+          <span class="material-icons" aria-hidden="true">💬</span>
+        </button>
+        <div
+          class="nav-avatar"
+          tabindex="0"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <img
+            src="https://randomuser.me/api/portraits/men/32.jpg"
+            alt="User Avatar"
+            class="avatar-img"
+          />
+          <ul class="avatar-dropdown" aria-label="User menu">
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#settings">Settings</a></li>
+            <li><a href="#logout">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="logo">TalentFlow</div>
+      <ul class="nav-links">
+        <li class="active">
+          <a href="../pages/dashboard.html" aria-label="Dashboard">
+            <span class="sidebar-icon" aria-hidden="true">🏠</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pages/courses.html" aria-label="Courses">
+            <span class="sidebar-icon" aria-hidden="true">📚</span>
+            <span class="sidebar-text">Courses</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pages/assignments.html" aria-label="Assignments">
+            <span class="sidebar-icon" aria-hidden="true">📝</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pages/submissions.html" aria-label="Submissions">
+            <span class="sidebar-icon" aria-hidden="true">📤</span>
+            <span class="sidebar-text">Submissions</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pages/profile.html" aria-label="Profile">
+            <span class="sidebar-icon" aria-hidden="true">👤</span>
+            <span class="sidebar-text">Profile</span>
+          </a>
+        </li>
+      </ul>
+      <div class="user-profile">
+        <img
+          src="https://randomuser.me/api/portraits/men/32.jpg"
+          alt="User Avatar"
+          class="avatar-img"
+        />
+        <div class="user-info">
+          <p class="user-name">Mark Johnson</p>
+          <p class="user-email">mark@email.com</p>
+        </div>
+      </div>
+    </aside>
+
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <a
+        href="../pages/dashboard.html"
+        class="bottom-nav-link"
+        aria-label="Dashboard"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">🏠</span>
+        <span class="bottom-nav-text">Dashboard</span>
+      </a>
+      <a
+        href="../pages/courses.html"
+        class="bottom-nav-link"
+        aria-label="Courses"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">📚</span>
+        <span class="bottom-nav-text">Courses</span>
+      </a>
+      <a
+        href="../pages/assignments.html"
+        class="bottom-nav-link"
+        aria-label="Assignments"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">📝</span>
+        <span class="bottom-nav-text">Assignments</span>
+      </a>
+      <a
+        href="../pages/submissions.html"
+        class="bottom-nav-link"
+        aria-label="Submissions"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">📤</span>
+        <span class="bottom-nav-text">Submissions</span>
+      </a>
+      <a
+        href="../pages/profile.html"
+        class="bottom-nav-link"
+        aria-label="Profile"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">👤</span>
+        <span class="bottom-nav-text">Profile</span>
+      </a>
+    </nav>
+
+    <script>
+      // Sidebar toggle for mobile
+      const sidebar = document.querySelector(".sidebar");
+      const sidebarToggle = document.querySelector(".sidebar-toggle");
+      const bottomNav = document.querySelector(".bottom-nav");
+      function updateNavVisibility() {
+        if (window.innerWidth <= 900) {
+          if (sidebar.classList.contains("collapsed")) {
+
+            bottomNav.style.display = "none";
+          } else {
+            
+            bottomNav.style.display = "flex";
+          }
+        } else {
+          
+          sidebar.classList.remove("collapsed");
+          bottomNav.style.display = "none";
+        }
+      }
+      sidebarToggle.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          sidebar.classList.toggle("collapsed");
+          updateNavVisibility();
+        }
+      });
+      window.addEventListener("resize", updateNavVisibility);
+      
+      updateNavVisibility();
+
+      // Avatar dropdown
+      const navAvatar = document.querySelector(".nav-avatar");
+      const avatarDropdown = document.querySelector(".avatar-dropdown");
+      navAvatar.addEventListener("click", (e) => {
+        navAvatar.classList.toggle("open");
+        navAvatar.setAttribute(
+          "aria-expanded",
+          navAvatar.classList.contains("open")
+        );
+      });
+     
+      document.addEventListener("click", (e) => {
+        if (!navAvatar.contains(e.target)) {
+          navAvatar.classList.remove("open");
+          navAvatar.setAttribute("aria-expanded", "false");
+        }
+      });
+      
+      navAvatar.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          navAvatar.classList.toggle("open");
+          navAvatar.setAttribute(
+            "aria-expanded",
+            navAvatar.classList.contains("open")
+          );
+        }
+      });
+
+      // Bottom nav active state
+      const bottomNavLinks = document.querySelectorAll(".bottom-nav-link");
+      bottomNavLinks.forEach((link) => {
+        if (
+          window.location.pathname.endsWith(
+            link.getAttribute("href").split("/").pop()
+          )
+        ) {
+          link.classList.add("active");
+        }
+        link.addEventListener("click", function () {
+          bottomNavLinks.forEach((l) => l.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

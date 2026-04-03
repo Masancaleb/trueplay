@@ -135,6 +135,7 @@ body {
   max-width: 100%;
   height: auto;
   width: 120px;
+  padding-top: 20px;
   object-fit: contain;
   border-radius: 8px;
 }
